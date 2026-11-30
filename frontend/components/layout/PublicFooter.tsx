@@ -53,12 +53,19 @@ export const PublicFooter = () => {
           <h2 id="footer-contact-heading" className="font-heading text-heading-3 text-white">
             {t('contact')}
           </h2>
-          <address className="mt-3 space-y-1.5 text-label not-italic text-white/85">
-            <p className="text-white/85">{t('fullName')}</p>
-            <p className="text-white/85">{t('address')}</p>
-            <p><span className='!text-white/85'>{t('emailLabel')}</span><a className="!text-white transition-colors hover:!text-msscc-teal-sky hover:underline" href={`mailto:${t('email')}`}>{t('email')}</a></p>
-            <p><a className="!text-white transition-colors hover:!text-msscc-teal-sky hover:underline" href={`tel:${t('phone')}`}>{t('phone')}</a></p>
-            <p className="text-white/85">{t('TAX_ID')}</p>
+          <address className="mt-3 space-y-1.5 text-caption not-italic text-white">
+            <p className="text-caption leading-relaxed text-white">{t('fullName')}</p>
+            <p className="text-caption leading-relaxed text-white">{t('address')}</p>
+            <p className="text-caption leading-relaxed text-white">
+              {t('emailLabel')}
+              <a
+                className="!text-white transition-colors hover:!text-msscc-teal-sky hover:underline"
+                href={`mailto:${t('email')}`}
+              >
+                {t('email')}
+              </a>
+            </p>
+            <p className="text-caption leading-relaxed text-white">{t('TAX_ID')}</p>
           </address>
         </section>
       </div>
