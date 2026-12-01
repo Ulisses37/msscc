@@ -61,18 +61,18 @@ const messagesByLocale = {
 const expectedLinks = {
   en: [
     [enMessages.Navbar.home, '/en'],
-    [enMessages.Navbar.events, '/en/events'],
-    [enMessages.Navbar.support, '/en/support'],
-    [enMessages.Navbar.membership, '/en/membership'],
     [enMessages.Navbar.about, '/en/about'],
+    [enMessages.Navbar.membership, '/en/membership'],
+    [enMessages.Navbar.support, '/en/support'],
+    [enMessages.Navbar.events, '/en/events'],
     [enMessages.Navbar.partners, '/en/partners'],
   ],
   ja: [
     [jaMessages.Navbar.home, '/ja'],
-    [jaMessages.Navbar.events, '/ja/events'],
-    [jaMessages.Navbar.support, '/ja/support'],
-    [jaMessages.Navbar.membership, '/ja/membership'],
     [jaMessages.Navbar.about, '/ja/about'],
+    [jaMessages.Navbar.membership, '/ja/membership'],
+    [jaMessages.Navbar.support, '/ja/support'],
+    [jaMessages.Navbar.events, '/ja/events'],
     [jaMessages.Navbar.partners, '/ja/partners'],
   ],
 } as const;
@@ -109,6 +109,29 @@ describe('PublicNavbar', () => {
   beforeEach(() => {
     mockNavigate.mockReset();
   });
+
+  it.each(['en', 'ja'] as const)(
+    'renders desktop and mobile links in the requested %s order',
+    async (locale) => {
+      const user = userEvent.setup();
+      renderNavbar(locale);
+
+      const getLinkDetails = (link: HTMLElement) => [
+        link.textContent,
+        link.getAttribute('href'),
+      ];
+
+      expect(screen.getAllByRole('link').map(getLinkDetails)).toEqual(expectedLinks[locale]);
+
+      await user.click(screen.getByRole('button', { name: messagesByLocale[locale].menu }));
+
+      const mobileMenu = document.getElementById('public-mobile-menu');
+      expect(mobileMenu).toBeInTheDocument();
+      expect(
+        within(mobileMenu as HTMLElement).getAllByRole('link').map(getLinkDetails),
+      ).toEqual(expectedLinks[locale]);
+    },
+  );
 
   it.each(['en', 'ja'] as const)(
     'renders every main public link with the correct %s label and localized path',
