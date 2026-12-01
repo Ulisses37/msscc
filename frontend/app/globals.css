@@ -294,6 +294,13 @@
     color: var(--color-white);
   }
 
+  /* Keep selected text visible against the footer's teal background. */
+  footer::selection,
+  footer *::selection {
+    background-color: var(--color-white);
+    color: var(--color-teal);
+  }
+
   /* ─── Reduced motion ─────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     html {
