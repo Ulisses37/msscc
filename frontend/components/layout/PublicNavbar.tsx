@@ -27,10 +27,10 @@ export const PublicNavbar = () => {
   // Define our navigation links
   const navLinks = [
     { name: t('home'), href: '/' },
-    { name: t('events'), href: '/events' },
-    { name: t('support'), href: '/support' },
-    { name: t('membership'), href: '/membership' },
     { name: t('about'), href: '/about' },
+    { name: t('membership'), href: '/membership' },
+    { name: t('support'), href: '/support' },
+    { name: t('events'), href: '/events' },
     { name: t('partners'), href: '/partners' },
   ] as const;
 

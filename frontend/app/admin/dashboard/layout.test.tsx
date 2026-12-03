@@ -65,7 +65,11 @@ jest.mock('@/services/authService', () => ({
   }),
 }));
 
-const VALID_TOKEN = `header.${btoa(JSON.stringify({ exp: 4_102_444_800 }))}.signature`;
+function createValidToken(): string {
+  // Keep the refresh delay within the timer limit instead of using a far-future expiry.
+  const exp = Math.floor(Date.now() / 1000) + 60 * 60;
+  return `header.${btoa(JSON.stringify({ exp }))}.signature`;
+}
 
 function renderLayout() {
   return render(
@@ -153,7 +157,7 @@ describe('admin session gating', () => {
 
   it('renders admin content after refresh-cookie session restoration', async () => {
     localStorage.setItem('msscc_admin_session_active', 'true');
-    jest.mocked(refreshRequest).mockResolvedValue({ access: VALID_TOKEN });
+    jest.mocked(refreshRequest).mockResolvedValue({ access: createValidToken() });
     renderLayout();
 
     expect(await screen.findByText('admin content')).toBeInTheDocument();
@@ -163,7 +167,7 @@ describe('admin session gating', () => {
 
   it('does not show the expiration notice after an explicit logout', async () => {
     localStorage.setItem('msscc_admin_session_active', 'true');
-    jest.mocked(refreshRequest).mockResolvedValue({ access: VALID_TOKEN });
+    jest.mocked(refreshRequest).mockResolvedValue({ access: createValidToken() });
     jest.mocked(logoutRequest).mockResolvedValue(undefined);
     render(
       <AuthProvider>
