@@ -43,6 +43,11 @@ export default function AdminDocumentationPage() {
     <div className="pl-3 sm:pl-4">
       &ensp;-&ensp;It is primarily made up of the <span className="text-base font-bold text-msscc-pink sm:text-lg">Pink</span> color scheme.
     </div>
+      <div className="pl-3 sm:pl-4">
+      &ensp;-&ensp;To access the different admin pages, an admin needs to be given
+      <span className="font-bold text-msscc-pink sm:text-lg"> permission. </span>
+      This restriction is to regulate who can access different parts of the website and to keep it safe.
+    </div>
   </div>
 
   {/* User-Side Information */}

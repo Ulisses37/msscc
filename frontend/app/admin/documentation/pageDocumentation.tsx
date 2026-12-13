@@ -37,7 +37,25 @@ export const adminPageList: AdminPageInfo[] = [
     pageDescription: "Homepage for all admins",
     permissionNeeded: "None",
     pageInstructions: [
-
+      "The {pink|Admin Dashboard} is the **homepage** for all admins.",
+      "Admins who log in or try to access a page they **do not** have permission to will be returned here.",
+      "While the admin dashboard does not provide the ability to alter the website, it provides easily understood analytics about the site.",
+      "On the {pink|left side}, there is information about the admin's account, the websites **Image Storage Usage** and the **DeepL Translation Usage**",
+      {
+        text: "The **Cloudflare R2** Image Storage service and **DeepL** Translation service have a limited amount of use in their free tiers.",
+        variant: 'warning',
+      },
+      "In the {pink|center of the page}, there is a list of all pages the admin has access to and a quick description of the page.",
+      "On the {pink|right side}, there is information about the sites statistics summarizing its **viewership, donations, and active memberships**.",
+      {
+        text: "The summaries do not update automatically and require reloading the page.",
+        variant: 'note'
+      },
+      "At the {pink|bottom of the page}, there are three recent activity carousels; **Events, Memberships, and Donations.**",
+      {
+        text: "If you click on an event, you will be redirected to the event itself.",
+        variant: 'tip'
+      },
     ],
   },
   {
