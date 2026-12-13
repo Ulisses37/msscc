@@ -79,7 +79,32 @@ export const adminPageList: AdminPageInfo[] = [
     ...getPage("Partners"),
     permissionNeeded: "Finances",
     pageInstructions: [
-
+      "The {pink|Partners} page stores a list of all of the Partners, Donors, and Sponsors from the database.",
+      "From this page, an admin is able to **Add, Update, and Delete** these entries.",
+      "To create a new entry, click the {pink|Add} on the top right of each list.",
+      "A pop-up window will appear asking for the entry's **Name, Webiste, Display Order, Image, and Contribution Amount.**",
+      "To update or delete an existing entry, click on the {pink|entry itself} inside the list.",
+      "The pop-up window for updating an entry will contain more information than the create entry.",
+      {
+        text: "All entries need, at the minimum, a Name (English) in order to be added.",
+        variant: 'note'
+      },
+      {
+        text: "If an entry does not have en eligible **Website URL, Contribution Amount, Display Order, or Name** a warning will appear.",
+        variant: 'tip'
+      },
+      {
+        text:"To move an entry between lists, use the **Category (English)** drop-down while updating an entry.",
+        variant:'tip'
+      },
+      {
+        text:"The **Display Order** value and **Visible** checkbox determine in what *order* and *if* the entry appears on the {teal| User-Side Partners} page.",
+        variant:'tip'
+      },
+      {
+        text: "Once an entry has been deleted, it is {red|unrecoverable.}",
+        variant: 'warning'
+      }
     ],
   },
   {
