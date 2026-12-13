@@ -155,7 +155,47 @@ export const adminPageList: AdminPageInfo[] = [
     ...getPage("Permissions"),
     permissionNeeded: "Executive",
     pageInstructions: [
-
+      "The {pink|Permissions} page shows a list of all admin accounts.",
+      {
+        text:"**Executive Admins** are unable to see other **Executives** or the **Developer Admin**.",
+        variant:'note'
+      },
+      {
+        text:"Only the **Developer Admin** is able to promote to or demote from the **Executive Admin** rank.",
+        variant:'note'
+      },
+      "To create a new admin account, press the {pink|Add Button} in the top right of the list.",
+      "To update or delete an admin account, press on the {pink|account entry itself}.",
+      {
+        text:"Once all fields have been filled in and the {pink|Add or Save Button} has been pressed a **Reset Password** email will be sent to the provided email. When the password has been set, the admin will be able to log in.",
+        variant:'note'
+      },
+      {
+        text:"Once an account has been deleted, it is {red|unrecoverable.}",
+        variant: 'warning'
+      },
+      "An **Executive Admin** will have access to all pages while **Normal Admins** will only have access to the pages they are given permission to.",
+      {
+        text:"For the **Developer Admin** only, the promotion and demotion is handled by clicking on either the {pink|Promote Admin} button or the {red|Demote Admin} button that appears after hovering over the **Executive Admin** text.",
+        variant:'tip'
+      },
+      "To change an **Normal Admins** individual permissions, click the **Permission** buttons in their entry.",
+      {
+        text:"The **Executive Admin** rank will take priority over any establish individual permissions.",
+        variant: 'note'
+      },
+      {
+        text:"A {pink|Pink Button} indicates that the admin **does** has the permission while the {gray|Gray Button} indicates they **do not** have the permission.",
+        variant:'note'
+      },
+      {
+        text:"After a permission has been changed, press the {pink|Update Button} at the top of the list next to the {pink|Add Button}. Once the page reloads, the new changes will take effect.",
+        variant:'tip'
+      },
+      {
+        text:"If you are unsure of what a **permission** does or affects, you can hover over the button for a quick description and its related pages.",
+        variant:'tip'
+      }
     ],
   },
 ];
