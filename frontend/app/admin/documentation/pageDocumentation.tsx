@@ -80,10 +80,11 @@ export const adminPageList: AdminPageInfo[] = [
     permissionNeeded: "Finances",
     pageInstructions: [
       "The {pink|Partners} page stores a list of all of the Partners, Donors, and Sponsors from the database.",
+      "The entries on this page are reflect on the {teal| User-Side Partners} page.",
       "From this page, an admin is able to **Add, Update, and Delete** these entries.",
-      "To create a new entry, click the {pink|Add} on the top right of each list.",
+      "To **create** a new entry, click the {pink|Add Button} on the top right of each list.",
       "A pop-up window will appear asking for the entry's **Name, Webiste, Display Order, Image, and Contribution Amount.**",
-      "To update or delete an existing entry, click on the {pink|entry itself} inside the list.",
+      "To **update** or **delete** an existing entry, click on the {pink|entry itself} inside the list.",
       "The pop-up window for updating an entry will contain more information than the create entry.",
       {
         text: "All entries need, at the minimum, a Name (English) in order to be added.",
@@ -111,7 +112,29 @@ export const adminPageList: AdminPageInfo[] = [
     ...getPage("Directors"),
     permissionNeeded: "Board_Members",
     pageInstructions: [
-
+      "The {pink|Directors} page stores a list of all of the MSSCC Officers and Directors.",
+      "The entries on this page are reflect on the {teal| User-Side About|Board} page.",
+      "From this page, an admin is able to **Add, Update, and Delete** an Officer or Director.",
+      "To **create** a new Officer or Director, click the {pink|Add Button} on the top right of each list.",
+      "When adding a new Officer, the pop-up will ask for a **Name, Role, Caption, and Image.**",
+      {
+        text:"An Officer entry needs, at minimum, a Name (English) and a Role (English).",
+        variant: 'note'
+      },
+      "When adding a new Director, the pop-up will ask for a **Name and Image.**",
+      {
+        text:"A Director entry needs, at minimum, a Name (English).",
+        variant: 'note'
+      },
+      "To **update** or **delete** an existing Officer or Director, click on the {pink|entry itself} inside the list.",
+      {
+        text:"To add or change an Image, click on the existing one or the placeholder then crop the image to its prefered size.",
+        variant:'tip'
+      },
+      {
+        text:"Once an entry has been deleted, it is {red|unrecoverable.}",
+        variant: 'warning'
+      }
     ],
   },
   {
