@@ -142,7 +142,23 @@ export const adminPageList: AdminPageInfo[] = [
     ...getPage("Edit Pages"),
     permissionNeeded: "Text_Editing",
     pageInstructions: [
-
+      "This page is dedicated to adding and editing **text** and **image** content on existing public-facing pages. Newly added content is represented as **content blocks**.",
+      "The pages affected by this editor are: {teal|Home}, {teal|Program|Events}, {teal|Support}, {teal|Membership}, {teal|About|Board}, and {teal|Partners}.",
+      "Use the **Switch Localization** button to switch between English and Japanese page content. Japanese translations can be generated automatically with the **Translate to Japanese** button on text fields and image captions.",
+      "Choose which page to edit from the **Select Page** dropdown.",
+      "Add new content blocks with the {green|+ Header}, {green|+ Subheader}, {green|+ Paragraph}, and {green|+ Image} buttons under **Add Content**.",
+      "Text blocks provide separate **English Text** and **Japanese Text** fields. Image blocks provide an image file, separate **English Caption** and **Japanese Caption** fields, alignment controls, and image-width controls.",
+      "To delete a content block, hover over the top right of the block and click the {red|Remove Block} button. Confirm the prompt to remove it from the editor.",
+      "To change the order of displayed content blocks, use the **↑ Move Up** and **↓ Move Down** buttons above each block.",
+      {
+        text: "The **Preview Page** button shows the selected page with your current edits. You do **not** need to save to see the preview.",
+        variant: 'tip',
+      },
+      "The **Save** button saves the content blocks for the selected page, including text, translations, images, captions, order, alignment, and image width.",
+      {
+        text: "The editor only affects content **dynamically added** through this page. It cannot edit static content that is hardcoded in the website itself.",
+        variant: 'warning',
+      },
     ],
   },
   {
