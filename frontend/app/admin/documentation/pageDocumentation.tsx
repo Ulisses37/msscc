@@ -69,10 +69,95 @@ export const adminPageList: AdminPageInfo[] = [
     // The help page filters by permission key. Both membership and donation
     // imports require Finances, so keep their instructions in the same entry.
     pageName: "Finances",
-    pageDescription: "Membership and donation CSV imports and single-record entry",
+    pageDescription: 'View, search, add, import, and export membership and donation records',
     permissionNeeded: "Finances",
     pageInstructions: [
-
+      '**Membership table**',
+      'The {pink|Members} page stores your membership records. Use **Search memberships** '
+        + 'to find someone by name, email, or phone.',
+      'To see more information, click the {pink|entry itself} inside the table. A side panel '
+        + 'will show the member’s contact information, membership dates, and payment details.',
+      {
+        text: 'If a membership is marked active but has no known expiration date, check your '
+          + 'records before treating it as a current membership.',
+        variant: 'warning',
+      },
+      'To **add** a membership, click {pink|Add membership}. Enter the member’s first and last '
+        + 'name, membership type, and status, then fill in any other details you know.',
+      {
+        text: 'Leave optional details blank when you don’t know them. Only enter **0.00** '
+          + 'when you know the amount was zero.',
+        variant: 'tip',
+      },
+      'Click **Review membership** to check your entry, then **Confirm and save membership** '
+        + 'when you’re ready. Use **Back to edit** if something needs correcting.',
+      '**Donation table**',
+      'The {pink|Donations} page stores your donation records. Use **Search donations** '
+        + 'to find a donor by name or email.',
+      'Click the {pink|entry itself} to see the donor’s information, message, and payment '
+        + 'details. For online gifts, you can also see any processing-cost contribution '
+        + 'and the total payment.',
+      'To **add** a donation you’ve already received, click {pink|Add donation}. Enter the '
+        + 'amount and the date you received it, along with any donor details you know.',
+      'Click **Review donation**, check your entry, then **Confirm and save donation**. '
+        + 'Use **Back to edit** if you need to make changes.',
+      {
+        text: 'Choose **Anonymous donation** only when the donor wants to be anonymous. '
+          + 'Their name and address won’t be kept, so don’t include them in the message either. '
+          + 'An email address may still be kept internally.',
+        variant: 'warning',
+      },
+      {
+        text: 'Adding or importing a record does not charge anyone, send an automatic receipt, '
+          + 'or sign them up for the mailing list. It records information you already have.',
+        variant: 'note',
+      },
+      '**Importing several records**',
+      'On either page, click {pink|Import from CSV} and download that page’s template. '
+        + 'Keep the columns in order and enter one membership or donation per row.',
+      {
+        text: 'For a $25 donation, enter **25.00** in **amount** and a date like '
+          + '**12/08/2026** in **donation_date**. Leave off the dollar sign.',
+        variant: 'tip',
+      },
+      {
+        text: 'If you don’t know the amount or date of an older gift, check the original '
+          + 'record before importing it rather than guessing.',
+        variant: 'warning',
+      },
+      'Upload your completed CSV to review it. If any errors appear, correct them in your '
+        + 'file and upload it again. Review any possible-duplicate warnings before confirming.',
+      {
+        text: 'Previewing does not save anything. Confirming saves the whole batch or none '
+          + 'of it. You can import up to **500 records** at a time.',
+        variant: 'note',
+      },
+      {
+        text: 'If an import confirmation is interrupted, retry with the same unchanged '
+          + 'file so an existing batch can be recovered without adding it twice.',
+        variant: 'tip',
+      },
+      '**Using and exporting either table**',
+      'Click a {pink|column heading} to sort the table. Use the controls below it to '
+        + 'change pages or choose how many rows to display.',
+      {
+        text: 'Click the **X** or press **Escape** to close a details panel. If an email '
+          + 'button is available, it opens your email app so you can contact the person directly.',
+        variant: 'tip',
+      },
+      'To download your records, click {pink|Export}, choose **CSV** or **XLSX** (Excel), '
+        + 'select the fields you need, then click **Export CSV** or **Export XLSX**.',
+      {
+        text: 'Your export follows the current search and sort order across all table pages. '
+          + 'Up to **100 matches** are shown and exported. For imports, use the downloaded '
+          + 'template instead of an exported file.',
+        variant: 'note',
+      },
+      {
+        text: 'Downloaded records may contain private contact and payment information. '
+          + 'Only share them with people authorized to see it.',
+        variant: 'warning',
+      },
     ],
   },
     {
